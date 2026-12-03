@@ -1,0 +1,18 @@
+{
+  "browser": "Chromium 159.0.8154.6",
+  "note": "Local static preview; timing values depend on host hardware and are not a production SLO.",
+  "collectedAt": "2026-12-03T18:34:22.439Z",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "timingsMs": {
+    "timeToFirstByte": 5,
+    "domContentLoaded": 258,
+    "loadEventEnd": 259,
+    "firstContentfulPaint": 240,
+    "largestContentfulPaint": 240
+  },
+  "transferredBytes": 276360,
+  "resourceCount": 10
+}

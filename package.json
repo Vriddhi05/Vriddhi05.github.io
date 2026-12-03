@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "lint": "node scripts/lint-site.mjs",
     "check": "node scripts/check-site.mjs",
     "build": "node scripts/build-site.mjs",
     "serve": "node scripts/serve-site.mjs",

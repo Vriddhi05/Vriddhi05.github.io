@@ -5,14 +5,15 @@ import { fileURLToPath } from "node:url";
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const html = readFileSync(resolve(root, "index.html"), "utf8");
+const resume = readFileSync(resolve(root, "resume.html"), "utf8");
 const failures = [];
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
 const idSet = new Set(ids);
 const expectedPortraitHash = "1ca1dcc4cc4737df200092f1670a06ecbdfd6aa14832e32157b36a896f0ce282";
 
-if (idSet.size !== ids.length) failures.push("HTML contains duplicate element IDs.");
+if (idSet.size !== ids.length) failures.push("Homepage contains duplicate element IDs.");
 for (const [, href] of html.matchAll(/\bhref="([^"]+)"/g)) {
-  if (href.startsWith("#") && !idSet.has(href.slice(1)) && !href.startsWith("#project-")) failures.push(`Missing anchor target: ${href}`);
+  if (href.startsWith("#") && !idSet.has(href.slice(1)) && !href.startsWith("#project-")) failures.push(`Missing homepage anchor target: ${href}`);
   if (href.startsWith("./")) {
     const file = resolve(root, href.slice(2));
     if (file !== root && !file.startsWith(`${root}${sep}`)) failures.push(`Unsafe local URL: ${href}`);
@@ -30,27 +31,29 @@ for (const attribute of ["src", "srcset"]) {
     }
   }
 }
-for (const id of ["hero-title", "about-heading", "work-heading", "archive-heading", "systems-heading", "engine-heading", "contact-heading", "projectViewport", "projectSearch", "caseStudyDialog", "gpuGrid", "workflowSteps", "capabilityMap", "labCanvas"]) {
-  if (!idSet.has(id)) failures.push(`Missing required section or interaction: ${id}`);
+for (const id of ["hero-title", "profile-title", "about-title", "work-title", "systems-title", "demos-title", "contact-title", "featuredProjects", "projectSearch", "caseStudyDialog", "gpuGrid", "workflowSteps", "capabilityMap", "lifeInput", "literatureMap", "siteNav"]) {
+  if (!idSet.has(id)) failures.push(`Missing required section or interaction: ${id}.`);
 }
-const module = html.match(/<script type="module" src="([^"]+)"/);
-if (!module) failures.push("Main interaction module is not linked from HTML.");
-else if (!existsSync(resolve(root, module[1].replace(/^\.\//, "")))) failures.push(`Missing main script: ${module[1]}`);
+if (!existsSync(resolve(root, "resume.html"))) failures.push("Résumé route is missing.");
+if (!/script type="module" src="\.\/scripts\/main\.js"/.test(html)) failures.push("Main module is not linked from the homepage.");
 const projectSource = readFileSync(resolve(root, "data/projects.js"), "utf8");
 const projectEntries = [...projectSource.matchAll(/id: "([a-z0-9-]+)"/g)].map((match) => match[1]);
-if (projectEntries.length < 8) failures.push(`Expected at least eight substantive public project entries; found ${projectEntries.length}.`);
+if (projectEntries.length < 8) failures.push(`Expected at least eight verified public project entries; found ${projectEntries.length}.`);
 if (new Set(projectEntries).size !== projectEntries.length) failures.push("Project metadata contains duplicate IDs.");
-if (/example\.com|TODO/i.test(html)) failures.push("Remove placeholder content before publishing.");
+for (const [, asset] of projectSource.matchAll(/image: "(\.\/[^\"]+)"/g)) {
+  const file = resolve(root, asset.slice(2));
+  if (!file.startsWith(`${root}${sep}`) || !existsSync(file)) failures.push(`Missing or unsafe project image: ${asset}`);
+}
+if (/example\.com|\bTODO\b/i.test(`${html}\n${resume}`)) failures.push("Remove placeholder content before publishing.");
+if (/googletagmanager|google-analytics|hotjar/i.test(html)) failures.push("Unexpected analytics or third-party tracker found.");
 const portrait = readFileSync(resolve(root, "public/images/portrait-original.png"));
 const portraitHash = createHash("sha256").update(portrait).digest("hex");
 if (portraitHash !== expectedPortraitHash) failures.push("Original portrait bytes have changed.");
-for (const modulePath of ["scripts/main.js", "scripts/motion.js", "scripts/projects.js", "scripts/atlas.js", "scripts/lab.js", "scripts/magnetic.js"]) {
-  if (!existsSync(resolve(root, modulePath))) failures.push(`Missing interaction module: ${modulePath}`);
+for (const modulePath of ["scripts/main.js", "scripts/motion.js", "scripts/portrait-mask.js", "scripts/portrait-mask-worker.js", "scripts/projects.js", "scripts/lab.js"]) {
+  if (!existsSync(resolve(root, modulePath))) failures.push(`Missing active module: ${modulePath}`);
 }
-
+if (existsSync(resolve(root, "scripts/atlas.js")) || existsSync(resolve(root, "scripts/magnetic.js"))) failures.push("Obsolete atlas or magnetic interaction module remains in source.");
 if (failures.length) {
   console.error(failures.map((failure) => `FAIL ${failure}`).join("\n"));
   process.exitCode = 1;
-} else {
-  console.log(`PASS site structure; ${projectEntries.length} verified public project entries; original portrait SHA-256 ${portraitHash}.`);
-}
+} else console.log(`PASS structure, local assets, résumé, ${projectEntries.length} project records, and original portrait integrity.`);

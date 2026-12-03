@@ -12,6 +12,7 @@ export const projects = [
   },
   {
     id: "siliconiq", name: "SiliconIQ", discipline: "GPU lifecycle", category: "infrastructure", featured: true,
+    image: "./public/images/projects/siliconiq-rul.jpg", imageWidth: 1280, imageHeight: 926, imageAlt: "SiliconIQ RUL laboratory with a synthetic asset holdout and broad estimate intervals", imageCaption: "Actual repository capture · synthetic fleet and evaluation data",
     repository: "https://github.com/Vriddhi05/SiliconIQ", status: "Synthetic engineering prototype",
     summary: "Explore GPU evidence, health, degradation, synthetic RUL, residual value, lifecycle choices, and signed diagnostic passports.",
     stack: ["Next.js", "TypeScript", "FastAPI", "SQLite", "Scikit-learn", "NVML"],
@@ -22,6 +23,7 @@ export const projects = [
   },
   {
     id: "gpu-observatory", name: "GPU Health Review Dashboard", discipline: "GPU observability", category: "infrastructure", featured: true,
+    image: "./public/images/projects/gpu-overview.jpg", imageWidth: 1536, imageHeight: 1024, imageAlt: "GPU Health Review Dashboard showing synthetic device telemetry and anomaly overview", imageCaption: "Actual repository capture · all telemetry is synthetic",
     repository: "https://github.com/Vriddhi05/GPU", status: "Synthetic-data dashboard",
     summary: "Review four simulated GPUs, trace anomaly events back to source readings, filter telemetry, and export CSV.",
     stack: ["Next.js", "TypeScript", "FastAPI", "Pydantic", "Recharts"],

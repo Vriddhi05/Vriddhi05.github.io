@@ -32,6 +32,8 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Lint JavaScript and site rules
+        run: npm run lint
       - name: Validate site content and assets
         run: npm run check
       - name: Build static output

@@ -1,20 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
-  <title id="title">Vriddhi Kakkar — Engineering Index</title>
-  <desc id="desc">Editorial engineering identity in warm ivory, black and vermilion.</desc>
-  <rect width="1200" height="360" fill="#f2efe8"/>
-  <g stroke="#c9c4ba" stroke-width="1">
-    <path d="M60 0v360M330 0v360M600 0v360M870 0v360M1140 0v360"/>
-    <path d="M0 72h1200M0 144h1200M0 216h1200M0 288h1200"/>
-  </g>
-  <g fill="#111">
-    <text x="60" y="55" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" letter-spacing="3">VK. / ENGINEERING INDEX</text>
-    <text x="60" y="193" font-family="Arial,Helvetica,sans-serif" font-size="116" font-weight="700" letter-spacing="-9">VRIDDHI</text>
-    <text x="61" y="286" font-family="Georgia,serif" font-size="92" font-style="italic" letter-spacing="-5">KAKKAR.</text>
-    <text x="685" y="126" font-family="Courier New,monospace" font-size="15" letter-spacing="2">AI &amp; SOFTWARE ENGINEER</text>
-    <text x="685" y="162" font-family="Courier New,monospace" font-size="14" letter-spacing="1">INTELLIGENT SYSTEMS</text>
-    <text x="685" y="189" font-family="Courier New,monospace" font-size="14" letter-spacing="1">BACKEND / AI INFRASTRUCTURE</text>
-    <text x="685" y="293" font-family="Courier New,monospace" font-size="12" fill="#77746e" letter-spacing="2">EVIDENCE OVER NOISE · INDIA</text>
-  </g>
-  <circle cx="1120" cy="65" r="11" fill="#e85d3f"/>
-  <path d="M685 223h448" stroke="#e85d3f" stroke-width="3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="title description">
+  <title id="title">Vriddhi Kakkar · AI and software engineering</title>
+  <desc id="description">A charcoal and stone editorial banner about intelligent systems and careful engineering.</desc>
+  <rect width="1200" height="360" fill="#151513"/>
+  <rect x="882" width="318" height="360" fill="#b6b3ad"/>
+  <path d="M48 50h1104" stroke="#c1a17b" stroke-opacity=".55"/>
+  <text x="56" y="108" fill="#c1a17b" font-family="Consolas,monospace" font-size="17" letter-spacing="3">AI ENGINEER · SOFTWARE DEVELOPER · RESEARCHER</text>
+  <text x="42" y="235" fill="#ede8df" font-family="Georgia,serif" font-size="104" letter-spacing="-7">Vriddhi</text>
+  <text x="286" y="315" fill="#c1a17b" font-family="Georgia,serif" font-size="96" font-style="italic" letter-spacing="-6">Kakkar.</text>
+  <text x="710" y="238" fill="#b6afa4" font-family="Consolas,monospace" font-size="16" letter-spacing="2">BUILDING INTELLIGENT SYSTEMS</text>
+  <text x="710" y="270" fill="#b6afa4" font-family="Consolas,monospace" font-size="16" letter-spacing="2">WITH ENGINEERING PRECISION.</text>
 </svg>

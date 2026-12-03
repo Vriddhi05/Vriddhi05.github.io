@@ -10,6 +10,7 @@ export function initMotion({ signal, reducedMotion }) {
 
   const installCutout = async () => {
     if (!portrait || !figure || figure.classList.contains("cutout-ready")) return;
+    if (window.matchMedia("(max-width: 760px)").matches) return;
     try {
       if (signal.aborted) return;
       if (!("OffscreenCanvas" in window) || !("Worker" in window)) return;

@@ -25,18 +25,23 @@ for (const viewport of viewports) {
     await page.setViewportSize(viewport);
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Vriddhi Kakkar.", level: 1 })).toBeVisible();
-    await expect(page.locator(".hero-portrait")).toHaveClass(/cutout-ready/);
-    await expect(page.locator(".hero-portrait canvas")).toBeVisible();
     await expect.poll(() => page.locator(".hero-portrait img").evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
-    const mask = await page.locator(".portrait-cutout").evaluate(canvas => {
-      const context = canvas.getContext("2d");
-      return {
-        backdropAlpha: context.getImageData(2, 2, 1, 1).data[3],
-        faceAlpha: context.getImageData(Math.floor(canvas.width * .56), Math.floor(canvas.height * .4), 1, 1).data[3]
-      };
-    });
-    expect(mask.backdropAlpha).toBeLessThan(8);
-    expect(mask.faceAlpha).toBeGreaterThan(245);
+    if (viewport.width > 760) {
+      await expect(page.locator(".hero-portrait")).toHaveClass(/cutout-ready/);
+      await expect(page.locator(".hero-portrait canvas")).toBeVisible();
+      const mask = await page.locator(".portrait-cutout").evaluate(canvas => {
+        const context = canvas.getContext("2d");
+        return {
+          backdropAlpha: context.getImageData(2, 2, 1, 1).data[3],
+          faceAlpha: context.getImageData(Math.floor(canvas.width * .56), Math.floor(canvas.height * .4), 1, 1).data[3]
+        };
+      });
+      expect(mask.backdropAlpha).toBeLessThan(8);
+      expect(mask.faceAlpha).toBeGreaterThan(245);
+    } else {
+      await expect(page.locator(".hero-portrait img")).toBeVisible();
+      await expect(page.locator(".portrait-cutout")).toHaveCount(0);
+    }
     await page.locator("#work").scrollIntoViewIfNeeded();
     await expect(page.locator(".feature-row")).toHaveCount(6);
     await expect(page.locator(".archive-item")).toHaveCount(10);
